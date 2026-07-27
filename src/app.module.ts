@@ -31,7 +31,7 @@ import { DetalleVentaModule } from './module/detalle-venta/detalle-venta.module'
         password: configService.get<string>('DB_PASSWORD', 'po'),
         database: configService.get<string>('DB_DATABASE', 'db_lealey'),
         autoLoadEntities: true,
-        synchronize: false,
+        synchronize: true,
       }),
     }),
     CategoriaModule,
