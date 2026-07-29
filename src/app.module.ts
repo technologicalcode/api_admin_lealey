@@ -16,6 +16,15 @@ import { ClienteModule } from './module/cliente/cliente.module';
 import { EmpresaModule } from './module/empresa/empresa.module';
 import { VentaModule } from './module/venta/venta.module';
 import { DetalleVentaModule } from './module/detalle-venta/detalle-venta.module';
+import { UsuarioModule } from './module/usuario/usuario.module';
+import { GrupoModule } from './module/grupo/grupo.module';
+import { UsuarioGrupoModule } from './module/usuario-grupo/usuario-grupo.module';
+import { RutaModule } from './module/ruta/ruta.module';
+import { VistaModule } from './module/vista/vista.module';
+import { AccionModule } from './module/accion/accion.module';
+import { GrupoPermisoModule } from './module/grupo-permiso/grupo-permiso.module';
+import { MenuModule } from './module/menu/menu.module';
+import { AuthModule } from './module/auth/auth.module';
 
 @Module({
   imports: [
@@ -49,6 +58,15 @@ import { DetalleVentaModule } from './module/detalle-venta/detalle-venta.module'
     EmpresaModule,
     VentaModule,
     DetalleVentaModule,
+    UsuarioModule,
+    GrupoModule,
+    UsuarioGrupoModule,
+    RutaModule,
+    VistaModule,
+    AccionModule,
+    GrupoPermisoModule,
+    MenuModule,
+    AuthModule,
   ],
   controllers: [],
   providers: [],
