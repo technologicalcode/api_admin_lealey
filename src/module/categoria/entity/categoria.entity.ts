@@ -12,6 +12,15 @@ export class Categoria {
   @Column({ type: 'varchar' })
   abreviatura: string;
 
+  @Column({ type: 'varchar', default: '' })
+  nombre: string;
+
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  descripcion: string | null;
+
+  @Column({ type: 'boolean', default: true })
+  activo: boolean;
+
   @OneToMany(() => Modelo, (modelo) => modelo.categoria)
   modelos: Modelo[];
 }
