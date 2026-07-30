@@ -29,6 +29,9 @@ export class Modelo {
   @Column({ name: 'precio_igv', type: 'decimal', precision: 10, scale: 2 })
   precio_igv: number;
 
+  @Column({ type: 'boolean', default: true })
+  activo: boolean;
+
   @ManyToOne(() => Categoria, (categoria) => categoria.modelos)
   @JoinColumn({ name: 'idcategoria' })
   categoria: Categoria;

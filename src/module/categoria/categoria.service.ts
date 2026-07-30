@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, ILike, Repository } from 'typeorm';
 import { PaginacionDto } from '../../core/dto/paginacion.dto';
@@ -7,6 +11,7 @@ import {
   crearResultadoPaginado,
 } from '../../core/interfaces/resultado-paginado.interface';
 import { CambiarEstadoCategoriaDto } from './dto/cambiar-estado-categoria.dto';
+import { CrearCategoriaDto } from './dto/crear-categoria.dto';
 import { Categoria } from './entity/categoria.entity';
 import { CategoriaTablaItem } from './interfaces/categoria-tabla-item.interface';
 
@@ -25,6 +30,38 @@ export class CategoriaService {
     @InjectRepository(Categoria)
     private readonly categoriaRepository: Repository<Categoria>,
   ) {}
+
+  async crear(crearCategoriaDto: CrearCategoriaDto) {
+    const codigoSkuExistente = await this.categoriaRepository.findOneBy({
+      codigo_sku: crearCategoriaDto.codigo_sku,
+    });
+
+    if (codigoSkuExistente) {
+      throw new ConflictException('Ya existe una categoría con ese código SKU');
+    }
+
+    const categoria = this.categoriaRepository.create({
+      codigo_sku: crearCategoriaDto.codigo_sku,
+      abreviatura: crearCategoriaDto.abreviatura,
+      nombre: crearCategoriaDto.nombre,
+      descripcion: crearCategoriaDto.descripcion ?? null,
+      activo: crearCategoriaDto.activo ?? true,
+    });
+
+    const guardada = await this.categoriaRepository.save(categoria);
+
+    return {
+      message: 'Categoría creada',
+      data: {
+        idcategoria: guardada.idcategoria,
+        codigo_sku: guardada.codigo_sku,
+        abreviatura: guardada.abreviatura,
+        nombre: guardada.nombre,
+        descripcion: guardada.descripcion,
+        activo: guardada.activo,
+      },
+    };
+  }
 
   async listar(
     paginacion: PaginacionDto,
