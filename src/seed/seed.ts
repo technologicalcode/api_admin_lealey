@@ -67,7 +67,6 @@ const VISTAS_VENTA = [
 
 const VISTAS_ALMACEN = [
   'almacen.modulo',
-  'almacen.ingreso',
   'almacen.sku',
   'almacen.categorias',
   'almacen.estampados',
@@ -76,6 +75,9 @@ const VISTAS_ALMACEN = [
   'almacen.tallas',
   'almacen.telas',
 ] as const;
+
+/** Vistas registradas pero sin permisos por ahora (no aparecen en menú) */
+const VISTAS_SIN_ACCESO = ['almacen.ingreso'] as const;
 
 type AccionCodigo = (typeof ACCIONES)[number]['codigo'];
 
@@ -222,6 +224,9 @@ function permisosForGrupo(
 
   if (grupoNombre === 'Administrador') {
     for (const v of VISTAS) {
+      if ((VISTAS_SIN_ACCESO as readonly string[]).includes(v.codigo)) {
+        continue;
+      }
       matrix[v.codigo] = [...allAcciones];
     }
   }
@@ -346,7 +351,7 @@ async function seedMenu(dataSource: DataSource, vistas: Vista[]) {
       titulo: 'Ingreso',
       icono: 'package-plus',
       orden: 1,
-      activo: true,
+      activo: false,
     }),
     repo.create({
       idpadre: menuAlmacen.idmenu,
@@ -436,7 +441,8 @@ async function printResumen(dataSource: DataSource) {
   console.log('Usuarios de prueba (password hasheada con bcrypt):');
   console.log('  admin    / admin123     → Administrador (todo)');
   console.log('  vendedor / vendedor123  → Venta (nueva-venta, listado, clientes)');
-  console.log('  almacen  / almacen123   → Almacén (ingreso, sku, categorias)\n');
+  console.log('  almacen  / almacen123   → Almacén (sku, categorias, modelos, estampados, movimientos, tallas, telas)\n');
+  console.log('Nota: /almacen/ingreso existe en BD pero sin permisos (oculto en menú).\n');
 
   if (!accionVer) return;
 

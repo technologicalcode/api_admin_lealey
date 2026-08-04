@@ -12,6 +12,9 @@ export class Talla {
   @Column({ name: 'codigo_sku', type: 'varchar' })
   codigo_sku: string;
 
+  @Column({ type: 'boolean', default: true })
+  activo: boolean;
+
   @OneToMany(() => Sku, (sku) => sku.talla)
   skus: Sku[];
 }

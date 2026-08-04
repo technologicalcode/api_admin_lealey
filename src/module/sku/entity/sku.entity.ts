@@ -42,6 +42,9 @@ export class Sku {
   @Column({ name: 'cat_codigo_sku', type: 'varchar' })
   cat_codigo_sku: string;
 
+  @Column({ type: 'boolean', default: true })
+  activo: boolean;
+
   @ManyToOne(() => Modelo, (modelo) => modelo.skus)
   @JoinColumn({ name: 'idmodelo' })
   modelo: Modelo;

@@ -15,6 +15,9 @@ export class Tela {
   @Column({ type: 'varchar' })
   abreviatura: string;
 
+  @Column({ type: 'boolean', default: true })
+  activo: boolean;
+
   @OneToMany(() => Sku, (sku) => sku.tela)
   skus: Sku[];
 }

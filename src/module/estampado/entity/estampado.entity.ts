@@ -12,6 +12,9 @@ export class Estampado {
   @Column({ name: 'url_img', type: 'varchar' })
   url_img: string;
 
+  @Column({ type: 'boolean', default: true })
+  activo: boolean;
+
   @OneToMany(() => Sku, (sku) => sku.estampado)
   skus: Sku[];
 }
