@@ -9,6 +9,7 @@ import {
 import { Cliente } from '../../cliente/entity/cliente.entity';
 import { Empresa } from '../../empresa/entity/empresa.entity';
 import { DetalleVenta } from '../../detalle-venta/entity/detalle-venta.entity';
+import { Usuario } from '../../usuario/entity/usuario.entity';
 
 @Entity('venta')
 export class Venta {
@@ -21,6 +22,12 @@ export class Venta {
   @Column({ name: 'id_empresa', type: 'int' })
   id_empresa: number;
 
+  @Column({ name: 'idusuario', type: 'int' })
+  idusuario: number;
+
+  @Column({ type: 'timestamp' })
+  fecha: Date;
+
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   total: number;
 
@@ -31,6 +38,10 @@ export class Venta {
   @ManyToOne(() => Empresa, (empresa) => empresa.ventas)
   @JoinColumn({ name: 'id_empresa' })
   empresa: Empresa;
+
+  @ManyToOne(() => Usuario)
+  @JoinColumn({ name: 'idusuario' })
+  usuario: Usuario;
 
   @OneToMany(() => DetalleVenta, (detalle) => detalle.venta)
   detalles: DetalleVenta[];

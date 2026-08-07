@@ -14,7 +14,7 @@ export class Cliente {
   @PrimaryGeneratedColumn({ name: 'idcliente' })
   idcliente: number;
 
-  @Column({ name: 'num_doc', type: 'varchar' })
+  @Column({ name: 'num_doc', type: 'varchar', unique: true })
   num_doc: string;
 
   @Column({ type: 'varchar' })
@@ -28,6 +28,9 @@ export class Cliente {
 
   @Column({ name: 'id_ubigeo', type: 'int' })
   id_ubigeo: number;
+
+  @Column({ type: 'boolean', default: true })
+  activo: boolean;
 
   @ManyToOne(() => Ubigeo, (ubigeo) => ubigeo.clientes)
   @JoinColumn({ name: 'id_ubigeo' })
