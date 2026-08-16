@@ -34,11 +34,7 @@ import { AuthModule } from './module/auth/auth.module';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
-        host: configService.get<string>('DB_HOST', 'localhost'),
-        port: Number(configService.get('DB_PORT', 5434)),
-        username: configService.get<string>('DB_USERNAME', 'lealey'),
-        password: configService.get<string>('DB_PASSWORD', 'po'),
-        database: configService.get<string>('DB_DATABASE', 'db_lealey'),
+        url: configService.getOrThrow<string>('DATABASE_URL'),
         autoLoadEntities: true,
         synchronize: true,
       }),
